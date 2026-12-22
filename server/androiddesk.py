@@ -21,6 +21,8 @@ import numpy as np
 import sounddevice as sd
 import soundfile as sf
 
+from perf import monitor
+
 PORT = 8765
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
@@ -34,6 +36,7 @@ STATIC = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
     "/app.js": ("app.js", "application/javascript; charset=utf-8"),
+    "/perf.js": ("perf.js", "application/javascript; charset=utf-8"),
 }
 NO_WINDOW = subprocess.CREATE_NO_WINDOW
 
@@ -279,6 +282,7 @@ def state():
         "cable": audio.cable,
         "volume": _cfg["volume"],
         "theme": _cfg["theme"],
+        "perf": monitor.summary(),
     }
 
 
@@ -311,6 +315,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, (WEB / name).read_bytes(), ctype)
         if path == "/api/state":
             return self.send(200, state())
+        if path == "/api/perf":
+            return self.send(200, monitor.full())
         if path == "/api/games/all":
             sel = set(_cfg["games"])
             return self.send(200, [{"appid": g["appid"], "name": g["name"],
@@ -389,6 +395,7 @@ def main():
         raise SystemExit(1)
     srv.daemon_threads = True
     audio.start()
+    monitor.start()
     threading.Thread(target=usb_watch, daemon=True).start()
     log.info("AndroidDesk écoute sur http://localhost:%s", PORT)
     try:

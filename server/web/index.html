@@ -12,17 +12,25 @@
   <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 13a7.6 7.6 0 0 0 0-2l2-1.5-2-3.4-2.3.9a7.5 7.5 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.5 7.5 0 0 0-1.7 1l-2.3-.9-2 3.4 2 1.5a7.6 7.6 0 0 0 0 2l-2 1.5 2 3.4 2.3-.9a7.5 7.5 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 1.7-1l2.3.9 2-3.4z"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+  <symbol id="i-usb" viewBox="0 0 24 24"><path d="M12 3v15M12 3L9.5 6.5h5zM12 15l-5-3v-2M12 13l5-3V8M10 19.5a2 2 0 1 0 4 0 2 2 0 0 0-4 0zM6 8.5h2V10H6zM16 6h2v2h-2z"/></symbol>
+  <symbol id="i-stop"viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></symbol>
   <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
   <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3zM12 11v5M9.5 13.5h5"/></symbol>
 </svg>
 
 <header class="bar">
-  <span id="status" class="badge off">Connexion…</span>
+  <span id="status" class="badge off" title="Connexion"><svg><use href="#i-usb"/></svg></span>
   <nav class="tabs">
     <button data-tab="games" class="on"><svg><use href="#i-game"/></svg>Jeux</button>
     <button data-tab="sounds"><svg><use href="#i-music"/></svg>Soundboard</button>
+    <button data-tab="perf"><svg><use href="#i-chart"/></svg>Perfs</button>
   </nav>
+  <div id="top" class="top">
+    <span class="k cpu"><i></i>CPU <b data-v="cpu">–</b><em data-v="cpu_temp"></em></span>
+    <span class="k gpu"><i></i>GPU <b data-v="gpu">–</b><em data-v="gpu_temp"></em></span>
+    <span class="k ram"><i></i>RAM <b data-v="ram">–</b></span>
+  </div>
   <button id="gear" class="icon-btn" aria-label="Réglages"><svg><use href="#i-gear"/></svg></button>
 </header>
 
@@ -39,6 +47,8 @@
   </footer>
 </main>
 
+<main id="perf" hidden></main>
+
 <div id="modal" class="modal" hidden>
   <div class="sheet">
     <h2 id="modal-title"></h2>
@@ -48,5 +58,6 @@
 </div>
 
 <script src="/app.js"></script>
+<script src="/perf.js"></script>
 </body>
 </html>

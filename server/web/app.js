@@ -36,7 +36,7 @@ function setOnline(on) {
   document.body.classList.toggle('offline', !on);
   const s = $('#status');
   s.className = 'badge ' + (on ? 'on' : 'off');
-  s.textContent = on ? 'Connecté en USB' : 'PC déconnecté';
+  s.title = on ? 'Connecté en USB' : 'PC déconnecté';
 }
 
 // ---------------------------------------------------------------- jeux
@@ -195,6 +195,8 @@ for (const b of document.querySelectorAll('.tabs button')) {
     for (const o of document.querySelectorAll('.tabs button')) o.classList.toggle('on', o === b);
     $('#games').hidden = b.dataset.tab !== 'games';
     $('#sounds').hidden = b.dataset.tab !== 'sounds';
+    $('#perf').hidden = b.dataset.tab !== 'perf';
+    if (b.dataset.tab === 'perf') pollPerf();
   };
 }
 
@@ -212,6 +214,8 @@ async function poll() {
   if (sk !== soundsKey) { soundsKey = sk; renderSounds(s.sounds); }
   markRunning(s.running);
   markPlaying(s.playing);
+  renderTop(s.perf);
+  if (!$('#perf').hidden) pollPerf();
   $('#output').textContent = s.cable ? 'Sortie : PC et micro (Discord)' : 'Sortie : PC seulement';
   if (!volumeBusy && document.activeElement !== $('#volume')) {
     $('#volume').value = s.volume;
