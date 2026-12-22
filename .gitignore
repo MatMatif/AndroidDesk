@@ -1,0 +1,12 @@
+# outils téléchargés
+tools/
+# sorties de build et clé de signature
+android/build/
+*.keystore
+# fichiers locaux
+*.log
+__pycache__/
+server/config.json
+.claude/
+# sons personnels
+sounds/

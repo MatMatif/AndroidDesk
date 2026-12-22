@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { background: #121214; color: #f1f1f3; font: 16px/1.5 system-ui, Roboto, sans-serif;
+         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+         text-align: center; padding: 24px; box-sizing: border-box; user-select: none; }
+  h1 { font-size: 24px; font-weight: 500; margin: 0; }
+  p { color: #9a9aa3; margin: 0; max-width: 520px; }
+  .row { display: flex; gap: 12px; margin-top: 20px; }
+  button { font: inherit; color: inherit; background: #27272c; border: 0; border-radius: 10px; padding: 12px 22px; }
+  #apps { display: none; width: min(520px, 100%); max-height: 50vh; overflow-y: auto; margin-top: 12px; }
+  #apps button { display: block; width: 100%; text-align: left; background: none; border-radius: 8px; }
+  #apps button:active { background: #27272c; }
+</style>
+</head>
+<body>
+  <h1>En attente du PC</h1>
+  <p>Vérifie que le câble USB est branché et que le programme AndroidDesk tourne sur le PC. La connexion reprend toute seule.</p>
+  <div class="row">
+    <button id="b-apps">Applis Android</button>
+    <button id="b-settings">Réglages Android</button>
+  </div>
+  <div id="apps"></div>
+<script>
+  document.getElementById('b-settings').onclick = function () { AndroidDesk.openSettings(); };
+  document.getElementById('b-apps').onclick = function () {
+    var box = document.getElementById('apps');
+    box.textContent = '';
+    JSON.parse(AndroidDesk.listApps()).forEach(function (a) {
+      var b = document.createElement('button');
+      b.textContent = a.label;
+      b.onclick = function () { AndroidDesk.launchApp(a.pkg); };
+      box.appendChild(b);
+    });
+    box.style.display = 'block';
+  };
+</script>
+</body>
+</html>

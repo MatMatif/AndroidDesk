@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>AndroidDesk</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-theme="dark">
+<svg hidden>
+  <symbol id="i-game" viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.4 1.8L15.5 14h-7l-1.1 1.8A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4zM7 11v2M6 12h2M16 11.5h.01M18 13h.01"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 13a7.6 7.6 0 0 0 0-2l2-1.5-2-3.4-2.3.9a7.5 7.5 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.5 7.5 0 0 0-1.7 1l-2.3-.9-2 3.4 2 1.5a7.6 7.6 0 0 0 0 2l-2 1.5 2 3.4 2.3-.9a7.5 7.5 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 1.7-1l2.3.9 2-3.4z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3zM12 11v5M9.5 13.5h5"/></symbol>
+</svg>
+
+<header class="bar">
+  <span id="status" class="badge off">Connexion…</span>
+  <nav class="tabs">
+    <button data-tab="games" class="on"><svg><use href="#i-game"/></svg>Jeux</button>
+    <button data-tab="sounds"><svg><use href="#i-music"/></svg>Soundboard</button>
+  </nav>
+  <button id="gear" class="icon-btn" aria-label="Réglages"><svg><use href="#i-gear"/></svg></button>
+</header>
+
+<main id="games" class="grid games"></main>
+
+<main id="sounds" hidden>
+  <div id="pads" class="grid pads"></div>
+  <footer>
+    <button id="stop" class="stop"><svg><use href="#i-stop"/></svg>Tout arrêter</button>
+    <span id="output" class="hint"></span>
+    <svg class="vol-icon"><use href="#i-vol"/></svg>
+    <input id="volume" type="range" min="0" max="100" step="1" value="70" aria-label="Volume">
+    <span id="volume-out" class="hint">70 %</span>
+  </footer>
+</main>
+
+<div id="modal" class="modal" hidden>
+  <div class="sheet">
+    <h2 id="modal-title"></h2>
+    <div id="modal-body" class="sheet-body"></div>
+    <div id="modal-actions" class="sheet-actions"></div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
